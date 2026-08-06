@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "title": "Computer Science Terms",
+  "cards": [
+    { "id": "example-algorithm", "word": "Algorithm", "definition": "A sequence of steps used to solve a problem." },
+    { "id": "example-variable", "word": "Variable", "definition": "A named location used to store a value." },
+    { "id": "example-function", "word": "Function", "definition": "A reusable block of code that performs a specific task." },
+    { "id": "example-array", "word": "Array", "definition": "An ordered collection of values." },
+    { "id": "example-loop", "word": "Loop", "definition": "A structure that repeats instructions while a condition is met." },
+    { "id": "example-boolean", "word": "Boolean", "definition": "A value that is either true or false." }
+  ]
+}

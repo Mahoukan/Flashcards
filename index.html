@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2563eb">
+  <title>Flipwise Flashcards</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <button id="header-home" class="brand" type="button" aria-label="Go to home">
+      <span class="brand-mark" aria-hidden="true">F</span>
+      <span>Flipwise</span>
+    </button>
+    <div class="header-actions">
+      <div id="active-set-summary" class="set-summary" aria-live="polite">
+        <span id="header-set-title">No active set</span>
+        <span id="header-card-count" class="count-badge">0 cards</span>
+      </div>
+      <button id="palette-toggle" class="theme-toggle palette-toggle" type="button" aria-label="Choose colour palette" title="Choose colour palette">
+        <span aria-hidden="true">◉</span>
+      </button>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" title="Switch colour theme">
+        <span class="sun-icon" aria-hidden="true">☀</span>
+        <span class="moon-icon" aria-hidden="true">☾</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main-content" class="app-shell" tabindex="-1">
+    <div id="global-message" class="message" role="status" aria-live="polite" hidden></div>
+
+    <section id="screen-home" class="screen" aria-labelledby="home-heading">
+      <div class="hero panel">
+        <div>
+          <p class="eyebrow">Learn at your pace</p>
+          <h1 id="home-heading">Turn anything into something you remember.</h1>
+          <p class="hero-copy">Build a study set, flip through it, or turn it into a quick matching challenge. Everything stays private in your browser.</p>
+          <div class="button-row">
+            <button id="home-build" class="button primary" type="button">Build a new set</button>
+            <button id="home-import" class="button secondary" type="button">Import JSON</button>
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="mini-card card-backdrop">Definition</div>
+          <div class="mini-card card-front">Curiosity <span>The spark behind learning</span></div>
+        </div>
+      </div>
+
+      <div id="active-set-panel" class="panel active-panel" hidden>
+        <div>
+          <p class="eyebrow">Ready to study</p>
+          <h2 id="home-active-title">Your active set</h2>
+          <p id="home-active-meta" class="muted"></p>
+        </div>
+        <div class="button-row">
+          <button id="home-continue" class="button secondary" type="button">Continue editing</button>
+          <button id="home-flashcards" class="button primary" type="button">Start Flashcards</button>
+          <button id="home-matching" class="button accent" type="button">Start Matching</button>
+        </div>
+      </div>
+
+      <div class="mode-grid">
+        <article class="mode-card panel"><span class="mode-icon" aria-hidden="true">↻</span><h2>Flashcards</h2><p>Reveal one answer at a time, navigate by keyboard, and mark what you know.</p><button id="mode-flashcards" class="text-button" type="button" disabled>Choose flashcard options →</button></article>
+        <article class="mode-card panel"><span class="mode-icon" aria-hidden="true">◆</span><h2>Matching</h2><p>Pair every word with its definition while racing your own time and move count.</p><button id="mode-matching" class="text-button" type="button" disabled>Choose a game size →</button></article>
+        <article class="mode-card panel"><span class="mode-icon" aria-hidden="true">⇩</span><h2>Your data, your way</h2><p>Sets save locally and can be exported as portable JSON files whenever you like.</p><button id="mode-import" class="text-button" type="button">Import a set →</button></article>
+      </div>
+    </section>
+
+    <section id="screen-builder" class="screen" aria-labelledby="builder-heading" hidden>
+      <div class="screen-heading"><div><p class="eyebrow">Set builder</p><h1 id="builder-heading">Create your cards</h1><p>Changes are saved automatically in this browser.</p></div><button class="button ghost" data-nav="home" type="button">← Home</button></div>
+      <div class="builder-grid">
+        <form id="builder-form" class="panel editor-panel" novalidate>
+          <label for="set-title">Set title</label>
+          <input id="set-title" name="title" maxlength="120" placeholder="e.g. Computer Science Terms" autocomplete="off">
+          <hr>
+          <h2 id="editor-title">Add a card</h2>
+          <input id="editing-id" type="hidden">
+          <label for="card-word">Word or prompt</label>
+          <input id="card-word" maxlength="300" placeholder="Algorithm" autocomplete="off">
+          <label for="card-definition">Definition or answer</label>
+          <textarea id="card-definition" rows="5" maxlength="5000" placeholder="A sequence of steps used to solve a problem."></textarea>
+          <p class="shortcut-hint">Tip: press <kbd>Ctrl</kbd>/<kbd>⌘</kbd> + <kbd>Enter</kbd> to save.</p>
+          <div id="builder-message" class="message compact" role="status" aria-live="polite" hidden></div>
+          <div class="button-row"><button id="save-card" class="button primary" type="submit">Add card</button><button id="cancel-edit" class="button ghost" type="button" hidden>Cancel edit</button></div>
+        </form>
+        <div class="panel cards-panel">
+          <div class="panel-title"><div><h2>Your cards</h2><p id="builder-count" class="muted">0 cards</p></div><button id="clear-set" class="button danger-ghost" type="button">Clear set</button></div>
+          <div id="card-list" class="card-list"></div>
+        </div>
+      </div>
+      <div class="panel action-bar"><button id="export-set" class="button secondary" type="button">Download JSON</button><span class="action-spacer"></span><button id="builder-flashcards" class="button primary" type="button">Study Flashcards</button><button id="builder-matching" class="button accent" type="button">Play Matching</button></div>
+    </section>
+
+    <section id="screen-import" class="screen narrow" aria-labelledby="import-heading" hidden>
+      <div class="screen-heading"><div><p class="eyebrow">Bring your own set</p><h1 id="import-heading">Import JSON</h1></div><button class="button ghost" data-nav="home" type="button">← Home</button></div>
+      <div class="panel import-panel">
+        <label id="drop-zone" class="drop-zone" for="import-file">
+          <span class="upload-icon" aria-hidden="true">⇧</span>
+          <strong>Drop a JSON file here</strong><span>or choose one from your device</span>
+          <span class="button secondary fake-button">Choose file</span>
+          <input id="import-file" type="file" accept="application/json,.json">
+        </label>
+        <div id="import-message" class="message" role="status" aria-live="polite" hidden></div>
+        <p class="muted small">The file must contain a <code>cards</code> array with a word and definition for every card. Importing replaces your current active set after confirmation.</p>
+      </div>
+    </section>
+
+    <section id="screen-flash-setup" class="screen narrow" aria-labelledby="flash-setup-heading" hidden>
+      <div class="screen-heading"><div><p class="eyebrow">Flashcards</p><h1 id="flash-setup-heading">Set up your session</h1></div><button class="button ghost" data-nav="home" type="button">← Back</button></div>
+      <form id="flash-setup-form" class="panel setup-panel">
+        <fieldset><legend>What should appear first?</legend>
+          <label class="choice-card"><input type="radio" name="presentation" value="word" checked><span><strong>Word first</strong><small>Reveal the definition</small></span></label>
+          <label class="choice-card"><input type="radio" name="presentation" value="definition"><span><strong>Definition first</strong><small>Reveal the word</small></span></label>
+          <label class="choice-card"><input type="radio" name="presentation" value="random"><span><strong>Fully random</strong><small>Choose a front separately for every card</small></span></label>
+        </fieldset>
+        <fieldset><legend>Card order</legend>
+          <label class="choice-card"><input type="radio" name="order" value="shuffle" checked><span><strong>Shuffle cards</strong><small>Start in a fresh random order</small></span></label>
+          <label class="choice-card"><input type="radio" name="order" value="original"><span><strong>Original order</strong><small>Follow the order from your set</small></span></label>
+        </fieldset>
+        <button class="button primary wide" type="submit">Start studying</button>
+      </form>
+    </section>
+
+    <section id="screen-flash-study" class="screen study-screen" aria-labelledby="flash-study-heading" hidden>
+      <div class="study-topbar"><button id="flash-exit" class="button ghost" type="button">← Exit</button><div><h1 id="flash-study-heading" class="sr-only">Flashcard study</h1><strong id="flash-progress">Card 1 of 1</strong><div class="progress-track"><span id="flash-progress-bar"></span></div></div><button id="flash-shuffle" class="button ghost" type="button">Shuffle</button></div>
+      <button id="flash-card" class="flashcard" type="button" aria-label="Reveal flashcard answer">
+        <span class="flashcard-inner"><span class="flash-face flash-front"><span id="flash-front-label" class="side-label"></span><span id="flash-front-text" class="flash-text"></span><span class="tap-hint">Tap or press Space to reveal</span></span><span class="flash-face flash-back"><span id="flash-back-label" class="side-label"></span><span id="flash-back-text" class="flash-text"></span></span></span>
+      </button>
+      <div id="assessment-controls" class="assessment" hidden><span>How did that feel?</span><div class="button-row"><button id="flash-learning" class="button secondary" type="button">Still learning</button><button id="flash-got-it" class="button success" type="button">Got it</button></div></div>
+      <div class="study-controls"><button id="flash-prev" class="button secondary" type="button">← Previous</button><button id="flash-reveal" class="button primary" type="button">Reveal</button><button id="flash-next" class="button secondary" type="button">Next →</button></div>
+      <button id="flash-restart" class="text-button centered" type="button">Restart this session</button>
+    </section>
+
+    <section id="screen-flash-results" class="screen narrow" aria-labelledby="flash-results-heading" hidden>
+      <div class="panel results-panel"><div class="result-icon" aria-hidden="true">✓</div><p class="eyebrow">Session complete</p><h1 id="flash-results-heading">Nice work!</h1><p id="flash-results-copy"></p><div class="stats-grid"><div><strong id="result-got">0</strong><span>Got it</span></div><div><strong id="result-learning">0</strong><span>Still learning</span></div></div><div class="button-stack"><button id="study-learning-only" class="button primary" type="button">Study “Still learning”</button><button id="study-all-again" class="button secondary" type="button">Study all again</button><button class="button ghost" data-nav="home" type="button">Return Home</button></div></div>
+    </section>
+
+    <section id="screen-match-setup" class="screen narrow" aria-labelledby="match-setup-heading" hidden>
+      <div class="screen-heading"><div><p class="eyebrow">Matching game</p><h1 id="match-setup-heading">Choose your challenge</h1></div><button class="button ghost" data-nav="home" type="button">← Back</button></div>
+      <form id="match-setup-form" class="panel setup-panel"><p>Find every word-definition pair. Each pair of selections counts as one move.</p><fieldset><legend>Number of pairs</legend><div id="pair-options" class="pair-options"></div></fieldset><button class="button accent wide" type="submit">Start game</button></form>
+    </section>
+
+    <section id="screen-match-game" class="screen game-screen" aria-labelledby="match-game-heading" hidden>
+      <div class="game-header"><button id="match-exit" class="button ghost" type="button">← Exit</button><h1 id="match-game-heading" class="sr-only">Matching game</h1><div class="game-stats"><div><span>Moves</span><strong id="match-moves">0</strong></div><div><span>Matches</span><strong><span id="match-count">0</span>/<span id="match-total">0</span></strong></div><div><span>Time</span><strong id="match-time">0:00</strong></div></div></div>
+      <div id="matching-grid" class="matching-grid" aria-label="Matching cards"></div>
+    </section>
+
+    <section id="screen-match-results" class="screen narrow" aria-labelledby="match-results-heading" hidden>
+      <div class="panel results-panel"><div class="result-icon" aria-hidden="true">★</div><p class="eyebrow">All pairs found</p><h1 id="match-results-heading">Challenge complete!</h1><div class="stats-grid"><div><strong id="final-moves">0</strong><span>Moves</span></div><div><strong id="final-time">0:00</strong><span>Time</span></div></div><div class="button-stack"><button id="match-again" class="button accent" type="button">Play Again</button><button id="match-change" class="button secondary" type="button">Choose different pair count</button><button class="button ghost" data-nav="home" type="button">Return Home</button></div></div>
+    </section>
+  </main>
+
+  <dialog id="confirm-dialog"><form method="dialog" class="dialog-card"><h2 id="confirm-title">Are you sure?</h2><p id="confirm-copy"></p><div class="button-row end"><button class="button ghost" value="cancel">Cancel</button><button id="confirm-action" class="button danger" value="confirm">Confirm</button></div></form></dialog>
+
+  <dialog id="palette-dialog"><div class="dialog-card palette-dialog-card"><div class="dialog-heading"><div><p class="eyebrow">Make it yours</p><h2>Choose a colour palette</h2></div><button id="palette-close" class="icon-button" type="button" aria-label="Close colour palette chooser">×</button></div><div class="palette-options" role="group" aria-label="Colour palettes">
+    <button class="palette-option" type="button" data-palette="starry-blue" aria-pressed="true"><span class="palette-swatches" aria-hidden="true"><i style="--swatch:#2563eb"></i><i style="--swatch:#0f8f83"></i><i style="--swatch:#dcecff"></i></span><span><strong>Starry Blue</strong><small>Clear blue with cool teal</small></span><b aria-hidden="true">✓</b></button>
+    <button class="palette-option" type="button" data-palette="woodland" aria-pressed="false"><span class="palette-swatches" aria-hidden="true"><i style="--swatch:#28745c"></i><i style="--swatch:#b46a32"></i><i style="--swatch:#dcefe5"></i></span><span><strong>Woodland</strong><small>Leaf green with warm cedar</small></span><b aria-hidden="true">✓</b></button>
+    <button class="palette-option" type="button" data-palette="berry-bloom" aria-pressed="false"><span class="palette-swatches" aria-hidden="true"><i style="--swatch:#8b3f8f"></i><i style="--swatch:#d05478"></i><i style="--swatch:#f2dff1"></i></span><span><strong>Berry Bloom</strong><small>Plum with a rosy accent</small></span><b aria-hidden="true">✓</b></button>
+    <button class="palette-option" type="button" data-palette="ocean-glass" aria-pressed="false"><span class="palette-swatches" aria-hidden="true"><i style="--swatch:#087ea4"></i><i style="--swatch:#5b5bd6"></i><i style="--swatch:#d9f0f6"></i></span><span><strong>Ocean Glass</strong><small>Sea blue with soft indigo</small></span><b aria-hidden="true">✓</b></button>
+  </div></div></dialog>
+
+  <footer><span>Flipwise</span><span>Stored locally on your device</span></footer>
+  <script src="js/storage.js"></script>
+  <script src="js/builder.js"></script>
+  <script src="js/flashcards.js"></script>
+  <script src="js/matching.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
